@@ -23,12 +23,10 @@ class Population:
         self.individuals.sort(key=lambda x: x.fitness, reverse=True)
 
     def get_best_individual(self):
-        """Gibt das aktuell beste Individuum (mit der höchsten Fitness) zurück."""
         # Da nach evaluate_generation sortiert wurde, ist das erste Element das beste
         return self.individuals[0]
 
     def add_random_polygons(self, count):
-        """Fügt jedem Individuum `count` neue Polygone hinzu (Population bleibt gleich lang)."""
         for ind in self.individuals:
             for _ in range(count):
                 ind.add_random_polygon()

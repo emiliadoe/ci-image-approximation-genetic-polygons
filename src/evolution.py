@@ -5,26 +5,17 @@ from src.renderer import Renderer
 GENETIC_ALGORITHM = "Genetic Algorithm"
 HILLCLIMBER = "Hillclimber (1+1)"
 
-# Feste GA-Parameter (nicht in der UI einstellbar)
 MUTATION_RATE = 0.05      # Wahrscheinlichkeit pro Dreieck, mutiert zu werden
 MUTATION_STRENGTH = 1.0   # Skaliert die Schrittweite der Mutation
 CROSSOVER_RATE = 0.7      # Wahrscheinlichkeit, dass ein Kind aus zwei Eltern entsteht
 TOURNAMENT_SIZE = 3       # Anzahl Kandidaten pro Eltern-Turnier
-
-# Inkrementeller Start: wenige Polygone, die schrittweise bis zum Maximum aufgefüttert werden
 START_POLYGONS = 15
-GROWTH_EVERY = 5          # alle n Generationen ...
-GROWTH_STEP = 2           # ... kommen so viele Dreiecke dazu
+GROWTH_EVERY = 5          
+GROWTH_STEP = 2      
 
 
 def run_evolution(target_bgr, algorithm, num_polygons, population_size, max_generations,
                   on_progress=None, progress_every=10):
-    """Führt die Evolution aus und gibt das beste Individuum zurück.
-
-    `target_bgr` ist das Zielbild (BGR, bereits auf Arbeitsgröße skaliert).
-    `on_progress(gen, best_individual, renderer)` wird alle `progress_every` Generationen
-    und nach der letzten Generation aufgerufen, z.B. für eine Live-Anzeige.
-    """
     renderer = Renderer(target_bgr)
     current_polygons = min(START_POLYGONS, num_polygons)
     use_ga = algorithm == GENETIC_ALGORITHM
